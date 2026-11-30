@@ -14,8 +14,11 @@ class FavoritesView extends ConsumerStatefulWidget {
 class _FavoritesViewState extends ConsumerState<FavoritesView> {
   @override
   void initState() {
-    ref.read(favoriteMoviesProvider.notifier).loadNextPage();
     super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      ref.read(favoriteMoviesProvider.notifier).reload();
+    });
   }
 
   @override
@@ -26,25 +29,68 @@ class _FavoritesViewState extends ConsumerState<FavoritesView> {
     final colorPrimary = Theme.of(context).colorScheme.secondary;
     final strings = ref.watch(stringsProvider);
 
-    if (myMovieList.isEmpty) {
-      return Scaffold(
-        body: Center(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Icon(Icons.favorite_border, size: 100, color: colorPrimary),
-              Text(strings.noFavorites),
-            ],
+    return SafeArea(
+      bottom: false,
+      child: Column(
+        children: [
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 10),
+            child: Row(
+              children: [
+                IconButton(
+                  tooltip: strings.openMenu,
+                  onPressed: () => Scaffold.of(context).openDrawer(),
+                  icon: const Icon(Icons.menu),
+                ),
+                Text(
+                  strings.navFavorites,
+                  style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                    color: Theme.of(context).colorScheme.primary,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                const Spacer(),
+                if (myMovieList.isNotEmpty)
+                  Text(
+                    '${myMovieList.length}',
+                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                      color: colorPrimary,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                IconButton(
+                  tooltip: strings.retry,
+                  onPressed: () =>
+                      ref.read(favoriteMoviesProvider.notifier).reload(),
+                  icon: const Icon(Icons.refresh),
+                ),
+              ],
+            ),
           ),
-        ),
-      );
-    }
-
-    return Scaffold(
-      body: MovieMasonry(
-        movies: myMovieList,
-        loadNextPage: () =>
-            ref.read(favoriteMoviesProvider.notifier).loadNextPage(),
+          Expanded(
+            child: myMovieList.isEmpty
+                ? Center(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Icon(
+                          Icons.favorite_border,
+                          size: 100,
+                          color: colorPrimary,
+                        ),
+                        const SizedBox(height: 12),
+                        Text(strings.noFavorites, textAlign: TextAlign.center),
+                      ],
+                    ),
+                  )
+                : MovieMasonry(
+                    movies: myMovieList,
+                    loadNextPage: () => ref
+                        .read(favoriteMoviesProvider.notifier)
+                        .loadNextPage(),
+                  ),
+          ),
+        ],
       ),
     );
   }

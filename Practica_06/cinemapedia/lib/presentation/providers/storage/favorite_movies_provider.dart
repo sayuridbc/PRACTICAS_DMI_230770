@@ -24,6 +24,12 @@ class StorageMoviesNotifier extends StateNotifier<Map<int, Movie>> {
 
   StorageMoviesNotifier({required this.localStorageRepository}) : super({});
 
+  Future<void> reload() async {
+    page = 0;
+    state = {};
+    await loadNextPage();
+  }
+
   Future<List<Movie>> loadNextPage() async {
     final movies = await localStorageRepository.loadFavoriteMovies(
       limit: 10,

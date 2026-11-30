@@ -166,6 +166,23 @@ El selector permite ver el catálogo con Todos, USA, México, Alemania o Japón.
   <img src="docs/capturas/paises.png" alt="Selector de países" width="420" />
 </p>
 
+<p align="center">
+  <img src="docs/capturas/mex.png" alt="Selector de países" width="420" />
+</p>
+
+<p align="center">
+  <img src="docs/capturas/alemania.png" alt="Selector de países" width="420" />
+</p>
+
+<p align="center">
+  <img src="docs/capturas/jap.png" alt="Selector de países" width="420" />
+</p>
+
+<p align="center">
+  <img src="docs/capturas/usa.png" alt="Selector de países" width="420" />
+</p>
+
+
 ### 7.3 Interfaz en inglés
 
 Esta captura muestra la interfaz de categorías en inglés.
@@ -196,30 +213,20 @@ Esta captura muestra la interfaz de categorías en inglés.
   <tr>
     <td align="center">
       Búsqueda<br>
-      <img src="lib/Assets/busqueda.jpg" alt="Resultados de búsqueda de películas" width="260" />
+      <img src="docs/capturas/busqueda.png" alt="Resultados de búsqueda de películas" width="260" />
     </td>
     <td align="center">
       Menú y filtros<br>
-      <img src="lib/Assets/menu.jpg" alt="Menú lateral y filtro por país" width="260" />
+      <img src="docs/capturas/panel.png" alt="Menú lateral y filtro por país" width="260" />
     </td>
   </tr>
   <tr>
     <td align="center">
       Detalle de película<br>
-      <img src="lib/Assets/detalles.jpg" alt="Detalle, clasificación y reparto" width="260" />
-    </td>
-    <td align="center">
-      Favoritos<br>
-      <img src="lib/Assets/favoritos.jpg" alt="Lista de películas favoritas" width="260" />
+      <img src="docs/capturas/detalles.png" alt="Detalle, clasificación y reparto" width="260" />
     </td>
   </tr>
 </table>
-
-### 7.6 Validación
-
-Comprueba el estado actual del proyecto ejecutando `flutter analyze` y
-`flutter test` desde la carpeta del proyecto. Las capturas anteriores muestran
-la interfaz; no sustituyen la ejecución de estas comprobaciones.
 
 
 ## 8. Conclusión
@@ -231,3 +238,7 @@ morado. La disponibilidad del catálogo depende de una API key válida y de la
 conexión a Internet. La ejecución real en dispositivos, la publicación en
 Appetize y las capturas deben verificarse y agregarse por separado; el análisis
 estático y las pruebas por sí solos no comprueban esos aspectos.
+
+## 9. Descargar APK
+
+[Descargar Cinemapedia APK](build/app/outputs/flutter-apk/app-release.apk)
