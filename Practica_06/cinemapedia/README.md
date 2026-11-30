@@ -92,11 +92,17 @@ configuración de TMDB, e Drift/SQLite para los favoritos. Se requiere conexión
 a Internet para consultar el catálogo, las búsquedas, los detalles, el reparto
 y las imágenes remotas.
 
+La versión mínima de Dart está definida en `pubspec.yaml` (`^3.13.2`); usa una
+versión compatible de Flutter. En Windows, habilita el **Modo de desarrollador**
+en Configuración → Sistema → Para desarrolladores para que Flutter pueda crear
+los enlaces simbólicos que necesitan los plugins.
+
 ### Configuración de la API
 
 La aplicación necesita una API key de TMDB para cargar el contenido. Obtén una
 clave de API v3 en [The Movie Database](https://www.themoviedb.org/settings/api)
-y crea un archivo `.env` en esta carpeta (`Practica6/cinemapedia`) con:
+y crea un archivo `.env` en `Practica_06\cinemapedia`, al mismo nivel que
+`pubspec.yaml`, con:
 
 ```env
 THE_MOVIEDB_KEY=tu_api_key_v3_de_tmdb
@@ -110,13 +116,21 @@ extraerse del APK o de otros builds.
 
 ### Comandos
 
-Ejecuta los comandos desde la carpeta `Practica6/cinemapedia`:
+Desde PowerShell, ejecuta los comandos desde la raíz del repositorio:
 
-```text
+```powershell
+Set-Location .\Practica_06\cinemapedia
+flutter --version
 flutter pub get
 flutter analyze
 flutter test
-flutter run
+flutter run -d chrome
+```
+
+También puedes iniciar la aplicación para Windows con `flutter run -d windows`
+o, si tienes un emulador conectado, con `flutter run`. Para generar builds:
+
+```powershell
 flutter build apk --release
 flutter build web
 ```
@@ -133,80 +147,80 @@ publique un build, agrega aquí el enlace:
 
 <!-- Pendiente: agregar enlace público de Cinemapedia en Appetize. -->
 
-## 7. Evidencias de la aplicación
+## 7. Capturas de la aplicación
 
-> Las imágenes de `docs/capturas/` son **marcadores de posición**. Para poner
-> tus capturas reales, toma la captura en tu dispositivo o emulador y
-> **reemplaza el archivo con el mismo nombre** (por ejemplo,
-> `docs/capturas/02_filtro_paises.png`). No hace falta editar este README.
+Las imágenes enlazadas aquí son capturas disponibles en el repositorio; las
+rutas se indican desde la raíz de `cinemapedia`.
 
-### 7.1 Ícono de la aplicación
-
-Captura del ícono nuevo en el launcher / pantalla de inicio del dispositivo.
+### 7.1 Ícono
 
 <p align="center">
-  <img src="docs/capturas/01_icono.png" alt="Ícono de Cinemapedia en el dispositivo" width="240" />
+  <img src="assets/brand/cinemapedia_icon.png" alt="Ícono de Cinemapedia" width="180" />
 </p>
 
-### 7.2 Filtrado por países
+### 7.2 Filtro por país
 
-Menú lateral → *Filtrar por país* (Todos, USA, MÉX, ALEMANIA, JAP) y el
-catálogo actualizado según el país elegido.
+El selector permite ver el catálogo con Todos, USA, México, Alemania o Japón.
 
 <p align="center">
-  <img src="docs/capturas/02_filtro_paises.png" alt="Filtro por países" width="240" />
+  <img src="docs/capturas/paises.png" alt="Selector de países" width="420" />
 </p>
 
-### 7.3 Cambio de idiomas
+### 7.3 Interfaz en inglés
 
-Menú lateral → *Idioma* (Español / English). Muestra la interfaz y el contenido
-de las películas en cada idioma.
+Esta captura muestra la interfaz de categorías en inglés.
 
 <p align="center">
-  <img src="docs/capturas/03_cambio_idioma.png" alt="Cambio de idioma" width="240" />
+  <img src="docs/capturas/idioma.png" alt="Interfaz de Cinemapedia en inglés" width="720" />
 </p>
 
-### 7.4 Filtrado por categorías
-
-Pestaña *Categorías*: chips con los géneros y las películas del género elegido.
+### 7.4 Categorías
 
 <p align="center">
-  <img src="docs/capturas/04_categorias.png" alt="Filtro por categorías" width="240" />
+  <img src="docs/capturas/categorias.png" alt="Películas filtradas por categoría" width="560" />
 </p>
 
-### 7.5 Interfaz general
+### 7.5 Inicio y navegación
 
 <table>
   <tr>
     <td align="center">
-      Inicio y carrusel<br>
-      <img src="docs/capturas/05_inicio.png" alt="Inicio y carrusel" width="240" />
+      Inicio en web<br>
+      <img src="docs/capturas/pais.png" alt="Pantalla de inicio en web" width="420" />
     </td>
     <td align="center">
-      Detalle, estrellas y clasificación<br>
-      <img src="docs/capturas/06_detalle.png" alt="Detalle de película" width="240" />
+      Interfaz general<br>
+      <img src="docs/capturas/interfazGeneral.png" alt="Pantalla principal de Cinemapedia" width="420" />
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      Búsqueda<br>
+      <img src="lib/Assets/busqueda.jpg" alt="Resultados de búsqueda de películas" width="260" />
+    </td>
+    <td align="center">
+      Menú y filtros<br>
+      <img src="lib/Assets/menu.jpg" alt="Menú lateral y filtro por país" width="260" />
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      Detalle de película<br>
+      <img src="lib/Assets/detalles.jpg" alt="Detalle, clasificación y reparto" width="260" />
     </td>
     <td align="center">
       Favoritos<br>
-      <img src="docs/capturas/07_favoritos.png" alt="Favoritos" width="240" />
+      <img src="lib/Assets/favoritos.jpg" alt="Lista de películas favoritas" width="260" />
     </td>
   </tr>
 </table>
 
 ### 7.6 Validación
 
-<table>
-  <tr>
-    <td align="center">
-      <code>flutter analyze</code><br>
-      <img src="docs/capturas/08_flutter_analyze.png" alt="Resultado de flutter analyze" width="360" />
-    </td>
-    <td align="center">
-      <code>flutter test</code><br>
-      <img src="docs/capturas/09_flutter_test.png" alt="Resultado de flutter test" width="360" />
-    </td>
-  </tr>
-</table>
+Comprueba el estado actual del proyecto ejecutando `flutter analyze` y
+`flutter test` desde la carpeta del proyecto. Las capturas anteriores muestran
+la interfaz; no sustituyen la ejecución de estas comprobaciones.
+
 
 ## 8. Conclusión
 
