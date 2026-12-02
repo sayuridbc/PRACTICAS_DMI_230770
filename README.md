@@ -11,6 +11,7 @@ Repositorio de prácticas de **Desarrollo Móvil** realizadas con **Flutter y Da
 | Práctica Manual | Aqui muestra el manual alojado en el Drive  | [Ver práctica](https://docs.google.com/document/d/1CXmDkbDXjypTgijMCV9BL3MJpimx5xPK64-JOq9Ib90/edit?usp=sharing) |
 | Práctica 5  | Descripción de la práctica 5   | [Ver práctica](https://github.com/sayuridbc/PRACTICAS_DMI_230770/blob/main/Practica_03/README.md) |
 | Práctica 6 | Practica de Cinemapedia  | [Ver práctica](https://github.com/sayuridbc/PRACTICAS_DMI_230770/tree/Practica_06/Practica_06/cinemapedia) |
+| Congreso NEXT 2026 | Bitácora interactiva del congreso | [Ver sitio](https://sayuridbc.github.io/PRACTICAS_DMI_230770/Congreso_Next_2026/) |
 
 
 ## 👨‍💻 Datos
