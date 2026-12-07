@@ -23,6 +23,9 @@ void main() {
           popularMoviesProvider.overrideWith(
             (ref, country) => createNotifier(),
           ),
+          popularTvShowsProvider.overrideWith(
+            (ref, country) => createNotifier(),
+          ),
           topRatedMoviesProvider.overrideWith(
             (ref, country) => createNotifier(),
           ),

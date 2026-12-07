@@ -12,11 +12,14 @@ import 'package:cinemapedia/domain/repositories/local_storage_repository.dart';
 import 'package:cinemapedia/presentation/providers/storage/local_storage_provider.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-final favoriteMoviesProvider = StateNotifierProvider((ref) {
-  final localStorageRepository = ref.watch(localStorageRepositoryProvider);
+final favoriteMoviesProvider =
+    StateNotifierProvider<StorageMoviesNotifier, Map<int, Movie>>((ref) {
+      final localStorageRepository = ref.watch(localStorageRepositoryProvider);
 
-  return StorageMoviesNotifier(localStorageRepository: localStorageRepository);
-});
+      return StorageMoviesNotifier(
+        localStorageRepository: localStorageRepository,
+      );
+    });
 
 class StorageMoviesNotifier extends StateNotifier<Map<int, Movie>> {
   int page = 0;
@@ -41,8 +44,7 @@ class StorageMoviesNotifier extends StateNotifier<Map<int, Movie>> {
     final tempMovies = <int, Movie>{};
 
     for (final movie in movies) {
-      // state = {...state, movie.id: movie};
-      tempMovies[movie.id] = movie;
+      tempMovies[movie.favoriteId] = movie;
     }
 
     state = {...state, ...tempMovies};
@@ -51,15 +53,16 @@ class StorageMoviesNotifier extends StateNotifier<Map<int, Movie>> {
   }
 
   Future<void> toggleFavoriteMovie(Movie movie) async {
-    final isFavorite = await localStorageRepository.isFavoriteMovie(movie.id);
+    final isFavorite = await localStorageRepository.isFavoriteMovie(
+      movie.favoriteId,
+    );
     await localStorageRepository.toggleFavoriteMovie(movie);
 
     if (isFavorite) {
-      state.remove(movie.id);
-      state = {...state};
+      state = {...state}..remove(movie.favoriteId);
       return;
     }
 
-    state = {...state, movie.id: movie};
+    state = {...state, movie.favoriteId: movie};
   }
 }

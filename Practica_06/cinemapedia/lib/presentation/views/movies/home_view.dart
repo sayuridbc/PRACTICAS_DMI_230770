@@ -55,6 +55,11 @@ class HomeViewState extends ConsumerState<HomeView> {
         ref.read(popularMoviesProvider(country).notifier).loadNextPage(),
       );
     }
+    if (ref.read(popularTvShowsProvider(country)).movies.isEmpty) {
+      requests.add(
+        ref.read(popularTvShowsProvider(country).notifier).loadNextPage(),
+      );
+    }
     if (ref.read(topRatedMoviesProvider(country)).movies.isEmpty) {
       requests.add(
         ref.read(topRatedMoviesProvider(country).notifier).loadNextPage(),
@@ -119,6 +124,9 @@ class HomeViewState extends ConsumerState<HomeView> {
     final popularMovies = ref
         .watch(popularMoviesProvider(selectedCountry))
         .movies;
+    final popularTvShows = ref
+        .watch(popularTvShowsProvider(selectedCountry))
+        .movies;
     final topRatedMovies = ref
         .watch(topRatedMoviesProvider(selectedCountry))
         .movies;
@@ -166,6 +174,15 @@ class HomeViewState extends ConsumerState<HomeView> {
                       title: strings.popular,
                       loadNextPage: () => ref
                           .read(popularMoviesProvider(selectedCountry).notifier)
+                          .loadNextPage(),
+                    ),
+                    MovieHorizontalListview(
+                      movies: popularTvShows,
+                      title: strings.popularSeries,
+                      loadNextPage: () => ref
+                          .read(
+                            popularTvShowsProvider(selectedCountry).notifier,
+                          )
                           .loadNextPage(),
                     ),
                     MovieHorizontalListview(

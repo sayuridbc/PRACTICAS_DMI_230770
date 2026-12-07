@@ -15,6 +15,7 @@ class Movie {
   final int voteCount;
   final List<MovieProductionCountry> productionCountries;
   final Map<String, String> countryCertifications;
+  final bool isTvShow;
 
   Movie({
     required this.adult,
@@ -33,7 +34,11 @@ class Movie {
     required this.voteCount,
     this.productionCountries = const [],
     this.countryCertifications = const {},
+    this.isTvShow = false,
   });
+
+  // Negative IDs keep TV favorites distinct in the existing integer column.
+  int get favoriteId => isTvShow ? -id : id;
 }
 
 class MovieProductionCountry {

@@ -50,6 +50,33 @@ class MoviedbDatasource extends MoviesDatasource {
       );
 
   @override
+  Future<List<Movie>> getPopularTv({
+    int page = 1,
+    MovieCountry? country,
+  }) async {
+    final response = await dio.get(
+      country == null ? '/tv/popular' : '/discover/tv',
+      queryParameters: {
+        'page': page,
+        if (country != null) ...{
+          'region': country.code,
+          'with_origin_country': country.code,
+          'sort_by': 'popularity.desc',
+        },
+      },
+    );
+    final data = Map<String, dynamic>.from(response.data as Map);
+    final results = data['results'];
+    if (results is! List) return const [];
+
+    return results
+        .whereType<Map>()
+        .map((item) => _tvShowToEntity(Map<String, dynamic>.from(item)))
+        .where((show) => show.posterPath.isNotEmpty)
+        .toList();
+  }
+
+  @override
   Future<List<Movie>> getUpcoming({int page = 1, MovieCountry? country}) =>
       _getMovies(
         '/movie/upcoming',
@@ -72,7 +99,12 @@ class MoviedbDatasource extends MoviesDatasource {
       );
 
   @override
-  Future<Movie> getMovieById(String movieId) async {
+  Future<Movie> getMovieById(String movieId, {bool isTvShow = false}) async {
+    if (isTvShow) {
+      final response = await dio.get('/tv/$movieId');
+      return _tvShowToEntity(Map<String, dynamic>.from(response.data as Map));
+    }
+
     final response = await dio.get(
       '/movie/$movieId',
       queryParameters: const {'append_to_response': 'release_dates'},
@@ -84,6 +116,60 @@ class MoviedbDatasource extends MoviesDatasource {
       countryCertifications: _parseCountryCertifications(
         responseData['release_dates'],
       ),
+    );
+  }
+
+  Movie _tvShowToEntity(Map<String, dynamic> data) {
+    final genreData = data['genre_ids'] ?? data['genres'];
+    final genreIds = genreData is List
+        ? genreData
+              .map((genre) {
+                if (genre is int) return genre.toString();
+                if (genre is Map && genre['id'] is int) {
+                  return (genre['id'] as int).toString();
+                }
+                return null;
+              })
+              .whereType<String>()
+              .toList()
+        : <String>[];
+    final originCountryData = data['origin_country'];
+    final productionCountries = originCountryData is List
+        ? originCountryData
+              .whereType<String>()
+              .map((code) => MovieProductionCountry(code: code, name: code))
+              .toList()
+        : <MovieProductionCountry>[];
+    final firstAirDate = data['first_air_date'];
+    final posterPath = data['poster_path'] as String? ?? '';
+    final backdropPath = data['backdrop_path'] as String? ?? '';
+
+    return Movie(
+      adult: data['adult'] as bool? ?? false,
+      backdropPath: backdropPath.isNotEmpty
+          ? 'https://image.tmdb.org/t/p/w500$backdropPath'
+          : 'https://sd.keepcalms.com/i-w600/keep-calm-poster-not-found.jpg',
+      genreIds: genreIds,
+      id: data['id'] as int,
+      originalLanguage: data['original_language'] as String? ?? '',
+      originalTitle:
+          data['original_name'] as String? ??
+          data['original_title'] as String? ??
+          '',
+      overview: data['overview'] as String? ?? '',
+      popularity: (data['popularity'] as num?)?.toDouble() ?? 0,
+      posterPath: posterPath.isNotEmpty
+          ? 'https://image.tmdb.org/t/p/w500$posterPath'
+          : 'https://sd.keepcalms.com/i-w600/keep-calm-poster-not-found.jpg',
+      releaseDate: firstAirDate is String
+          ? DateTime.tryParse(firstAirDate) ?? DateTime(1900)
+          : DateTime(1900),
+      title: data['name'] as String? ?? data['title'] as String? ?? '',
+      video: false,
+      voteAverage: (data['vote_average'] as num?)?.toDouble() ?? 0,
+      voteCount: data['vote_count'] as int? ?? 0,
+      productionCountries: productionCountries,
+      isTvShow: true,
     );
   }
 

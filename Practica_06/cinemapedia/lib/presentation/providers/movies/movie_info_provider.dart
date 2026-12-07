@@ -2,11 +2,11 @@ import 'package:cinemapedia/presentation/providers/providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:cinemapedia/domain/entities/movie.dart';
 
-final movieInfoProvider = StateNotifierProvider<MovieMapNotifier, Map<String, Movie>>((ref) {
-  final movieRepository = ref.watch( movieRepositoryProvider );
-  return MovieMapNotifier(getMovie: movieRepository.getMovieById );
-});
-
+final movieInfoProvider =
+    StateNotifierProvider<MovieMapNotifier, Map<String, Movie>>((ref) {
+      final movieRepository = ref.watch(movieRepositoryProvider);
+      return MovieMapNotifier(getMovie: movieRepository.getMovieById);
+    });
 
 /*
   {
@@ -17,22 +17,21 @@ final movieInfoProvider = StateNotifierProvider<MovieMapNotifier, Map<String, Mo
   }
 */
 
-typedef GetMovieCallback = Future<Movie>Function(String movieId);
+typedef GetMovieCallback = Future<Movie> Function(
+  String movieId, {
+  bool isTvShow,
+});
 
-class MovieMapNotifier extends StateNotifier<Map<String,Movie>> {
-
+class MovieMapNotifier extends StateNotifier<Map<String, Movie>> {
   final GetMovieCallback getMovie;
 
-  MovieMapNotifier({
-    required this.getMovie,
-  }): super({});
+  MovieMapNotifier({required this.getMovie}) : super({});
 
-
-  Future<void> loadMovie( String movieId ) async {
-    if ( state[movieId] != null ) return;
-    final movie = await getMovie( movieId );
-    if ( !mounted ) return;
-    state = { ...state, movieId: movie };
+  Future<void> loadMovie(String movieId, {bool isTvShow = false}) async {
+    final key = '${isTvShow ? 'tv' : 'movie'}:$movieId';
+    if (state[key] != null) return;
+    final movie = await getMovie(movieId, isTvShow: isTvShow);
+    if (!mounted) return;
+    state = {...state, key: movie};
   }
-
 }

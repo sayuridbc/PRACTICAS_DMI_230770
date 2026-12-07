@@ -10,6 +10,7 @@ final initialLoadingProvider = Provider.family<bool, MovieCountry?>((
   final states = [
     ref.watch(nowPlayingMoviesProvider(country)),
     ref.watch(popularMoviesProvider(country)),
+    ref.watch(popularTvShowsProvider(country)),
     ref.watch(topRatedMoviesProvider(country)),
     ref.watch(upcomingMoviesProvider(country)),
   ];
@@ -24,6 +25,7 @@ final initialMoviesErrorProvider = Provider.family<Object?, MovieCountry?>((
   final states = [
     ref.watch(nowPlayingMoviesProvider(country)),
     ref.watch(popularMoviesProvider(country)),
+    ref.watch(popularTvShowsProvider(country)),
     ref.watch(topRatedMoviesProvider(country)),
     ref.watch(upcomingMoviesProvider(country)),
   ];

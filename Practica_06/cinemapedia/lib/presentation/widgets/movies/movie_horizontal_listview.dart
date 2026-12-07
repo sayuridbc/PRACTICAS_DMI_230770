@@ -2,7 +2,7 @@ import 'package:cinemapedia/config/helpers/human_formats.dart';
 import 'package:flutter/material.dart';
 import 'package:animate_do/animate_do.dart';
 import 'package:cinemapedia/domain/entities/movie.dart';
-import 'package:cinemapedia/presentation/providers/storage/favorite_movies_provider.dart';
+import 'package:cinemapedia/presentation/widgets/movies/favorite_button.dart';
 import 'package:cinemapedia/presentation/widgets/shared/rating_stars.dart';
 import 'package:cinemapedia/presentation/providers/filters/app_language_provider.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -84,23 +84,12 @@ class _Slide extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final textStyles = Theme.of(context).textTheme;
+    final strings = ref.watch(stringsProvider);
 
     return GestureDetector(
-      onTap: () => context.push('/home/0/movie/${movie.id}'),
-      onLongPress: () async {
-        await ref
-            .read(favoriteMoviesProvider.notifier)
-            .toggleFavoriteMovie(movie);
-        if (!context.mounted) return;
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(
-              ref.read(stringsProvider).favoriteUpdated(movie.title),
-            ),
-            duration: const Duration(seconds: 1),
-          ),
-        );
-      },
+      onTap: () => context.push(
+        '/home/0/${movie.isTvShow ? 'tv' : 'movie'}/${movie.id}',
+      ),
       child: Container(
         margin: const EdgeInsets.symmetric(horizontal: 8),
         child: Column(
@@ -109,24 +98,33 @@ class _Slide extends ConsumerWidget {
             //* Imagen
             SizedBox(
               width: 150,
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(20),
-                child: Image.network(
-                  movie.posterPath,
-                  fit: BoxFit.cover,
-                  width: 150,
-                  loadingBuilder: (context, child, loadingProgress) {
-                    if (loadingProgress != null) {
-                      return const Padding(
-                        padding: EdgeInsets.all(8.0),
-                        child: Center(
-                          child: CircularProgressIndicator(strokeWidth: 2),
-                        ),
-                      );
-                    }
-                    return FadeIn(child: child);
-                  },
-                ),
+              child: Stack(
+                children: [
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(20),
+                    child: Image.network(
+                      movie.posterPath,
+                      fit: BoxFit.cover,
+                      width: 150,
+                      loadingBuilder: (context, child, loadingProgress) {
+                        if (loadingProgress != null) {
+                          return const Padding(
+                            padding: EdgeInsets.all(8.0),
+                            child: Center(
+                              child: CircularProgressIndicator(strokeWidth: 2),
+                            ),
+                          );
+                        }
+                        return FadeIn(child: child);
+                      },
+                    ),
+                  ),
+                  Positioned(
+                    top: 4,
+                    right: 4,
+                    child: FavoriteButton(movie: movie, strings: strings),
+                  ),
+                ],
               ),
             ),
 

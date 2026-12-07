@@ -33,6 +33,8 @@ class CountryFilterSelector extends ConsumerWidget {
             selected: selectedCountry == country,
             onSelected: (_) {
               ref.read(selectedMovieCountryProvider.notifier).state = country;
+              ref.read(selectedLanguageProvider.notifier).state =
+                  country.language;
             },
           ),
       ],

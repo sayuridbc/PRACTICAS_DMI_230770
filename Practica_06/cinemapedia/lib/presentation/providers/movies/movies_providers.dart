@@ -24,6 +24,15 @@ final popularMoviesProvider =
       return MoviesNotifier(fetchMoreMovies: fetchMoreMovies, country: country);
     });
 
+final popularTvShowsProvider =
+    StateNotifierProvider.family<MoviesNotifier, MoviesState, MovieCountry?>((
+      ref,
+      country,
+    ) {
+      final fetchMoreMovies = ref.watch(movieRepositoryProvider).getPopularTv;
+      return MoviesNotifier(fetchMoreMovies: fetchMoreMovies, country: country);
+    });
+
 final upcomingMoviesProvider =
     StateNotifierProvider.family<MoviesNotifier, MoviesState, MovieCountry?>((
       ref,

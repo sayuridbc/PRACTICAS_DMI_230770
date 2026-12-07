@@ -40,7 +40,7 @@ class DriftDatasource extends LocalStorageDatasource {
             adult: false,
             backdropPath: row.backdropPath,
             genreIds: const [],
-            id: row.movieId,
+            id: row.movieId.abs(),
             originalLanguage: '',
             originalTitle: row.originalTitle,
             overview: '',
@@ -51,6 +51,7 @@ class DriftDatasource extends LocalStorageDatasource {
             video: false,
             voteAverage: row.voteAverage,
             voteCount: 0,
+            isTvShow: row.movieId < 0,
           ),
         )
         .toList();
@@ -60,11 +61,11 @@ class DriftDatasource extends LocalStorageDatasource {
 
   @override
   Future<void> toggleFavoriteMovie(Movie movie) async {
-    final isFavorite = await isFavoriteMovie(movie.id);
+    final isFavorite = await isFavoriteMovie(movie.favoriteId);
 
     if (isFavorite) {
       final deleteQuery = database.delete(database.favoriteMovies)
-        ..where((table) => table.movieId.equals(movie.id));
+        ..where((table) => table.movieId.equals(movie.favoriteId));
 
       await deleteQuery.go();
       return;
@@ -74,7 +75,7 @@ class DriftDatasource extends LocalStorageDatasource {
         .into(database.favoriteMovies)
         .insert(
           FavoriteMoviesCompanion.insert(
-            movieId: movie.id,
+            movieId: movie.favoriteId,
             backdropPath: movie.backdropPath,
             originalTitle: movie.originalTitle,
             posterPath: movie.posterPath,

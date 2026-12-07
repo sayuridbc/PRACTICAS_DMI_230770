@@ -19,6 +19,11 @@ class MovieRepositoryImpl extends MoviesRepository {
   }
 
   @override
+  Future<List<Movie>> getPopularTv({int page = 1, MovieCountry? country}) {
+    return datasource.getPopularTv(page: page, country: country);
+  }
+
+  @override
   Future<List<Movie>> getUpcoming({int page = 1, MovieCountry? country}) {
     return datasource.getUpcoming(page: page, country: country);
   }
@@ -47,8 +52,8 @@ class MovieRepositoryImpl extends MoviesRepository {
   }
 
   @override
-  Future<Movie> getMovieById(String movieId) {
-    return datasource.getMovieById(movieId);
+  Future<Movie> getMovieById(String movieId, {bool isTvShow = false}) {
+    return datasource.getMovieById(movieId, isTvShow: isTvShow);
   }
 
   @override

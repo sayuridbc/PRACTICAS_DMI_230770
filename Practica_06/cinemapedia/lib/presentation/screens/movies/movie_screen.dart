@@ -7,6 +7,7 @@ import 'package:cinemapedia/domain/entities/app_language.dart';
 import 'package:cinemapedia/presentation/providers/filters/app_language_provider.dart';
 import 'package:cinemapedia/presentation/providers/filters/movie_country_provider.dart';
 import 'package:cinemapedia/presentation/providers/movies/movie_info_provider.dart';
+import 'package:cinemapedia/presentation/widgets/movies/favorite_button.dart';
 import 'package:cinemapedia/presentation/widgets/shared/rating_stars.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -15,8 +16,9 @@ class MovieScreen extends ConsumerStatefulWidget {
   static const name = 'movie-screen';
 
   final String movieId;
+  final bool isTvShow;
 
-  const MovieScreen({super.key, required this.movieId});
+  const MovieScreen({super.key, required this.movieId, this.isTvShow = false});
 
   @override
   ConsumerState<MovieScreen> createState() => _MovieScreenState();
@@ -28,21 +30,47 @@ class _MovieScreenState extends ConsumerState<MovieScreen> {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
-      ref.read(movieInfoProvider.notifier).loadMovie(widget.movieId);
-      ref.read(actorsByMovieProvider.notifier).loadActors(widget.movieId);
+      ref
+          .read(movieInfoProvider.notifier)
+          .loadMovie(widget.movieId, isTvShow: widget.isTvShow);
+      ref
+          .read(actorsByMovieProvider.notifier)
+          .loadActors(widget.movieId, isTvShow: widget.isTvShow);
     });
   }
 
   @override
   Widget build(BuildContext context) {
-    final movie = ref.watch(movieInfoProvider)[widget.movieId];
-    final actors = ref.watch(actorsByMovieProvider)[widget.movieId] ?? [];
+    final mediaKey = '${widget.isTvShow ? 'tv' : 'movie'}:${widget.movieId}';
+    final movie = ref.watch(movieInfoProvider)[mediaKey];
+    final actors = ref.watch(actorsByMovieProvider)[mediaKey] ?? [];
     final selectedCountry = ref.watch(selectedMovieCountryProvider);
     final strings = ref.watch(stringsProvider);
     final language = ref.watch(selectedLanguageProvider);
+    ref.listen(selectedLanguageProvider, (previous, next) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        ref
+            .read(movieInfoProvider.notifier)
+            .loadMovie(widget.movieId, isTvShow: widget.isTvShow);
+        ref
+            .read(actorsByMovieProvider.notifier)
+            .loadActors(widget.movieId, isTvShow: widget.isTvShow);
+      });
+    });
 
     return Scaffold(
-      appBar: AppBar(title: Text(movie?.title ?? strings.movieFallbackTitle)),
+      appBar: AppBar(
+        title: Text(
+          movie?.title ??
+              (widget.isTvShow
+                  ? strings.tvFallbackTitle
+                  : strings.movieFallbackTitle),
+        ),
+        actions: [
+          if (movie != null) FavoriteButton(movie: movie, strings: strings),
+        ],
+      ),
       body: movie == null
           ? const Center(child: CircularProgressIndicator())
           : _MovieDetails(
@@ -98,7 +126,8 @@ class _MovieDetails extends StatelessWidget {
                 const SizedBox(height: 8),
                 RatingStars(rating: movie.voteAverage),
                 const SizedBox(height: 16),
-                if (movie.productionCountries.isNotEmpty) ...[
+                if (!movie.isTvShow &&
+                    movie.productionCountries.isNotEmpty) ...[
                   Text(strings.countryAndRating, style: textTheme.titleMedium),
                   const SizedBox(height: 8),
                   Wrap(

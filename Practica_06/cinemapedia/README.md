@@ -1,5 +1,7 @@
 # 1. Cinemapedia 💜🎬
 
+https://appetize.io/app/b_gavzfpr2v4q2q3la5enh7cc4qq
+
 Cinemapedia es una aplicación Flutter para descubrir películas y consultar
 información de TMDB. La práctica integra navegación, consumo de una API, estado
 con Riverpod y persistencia local de películas favoritas.
